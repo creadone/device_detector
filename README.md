@@ -354,7 +354,7 @@ shards install
 shards build device-detector
 crystal spec
 bin/ameba
-crystal tool format --check src spec script bench
+crystal tool format --check src spec script bench/raw_response.cr
 ```
 
 ### Updating detection rules
@@ -363,11 +363,12 @@ Regex catalogs live in `src/device_detector/regexes` and are based on [matomo-or
 
 ```shell
 crystal run script/update_regexes.cr
+crystal run script/update_regexes.cr -- --check
 crystal spec
 bin/ameba
 ```
 
-The update script mirrors upstream `regexes/**/*.yml` files and regenerates token indexes under `src/device_detector/regexes/index`. Review and commit the regex and generated-index diffs together.
+The update script stages upstream `regexes/**/*.yml` files and regenerates token indexes before replacing the local snapshot. `--check` verifies the checked-in indexes against the local catalogs without network access. Review and commit the regex and generated-index diffs together.
 
 ## Contributing and support
 

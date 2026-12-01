@@ -1,9 +1,10 @@
 module DeviceDetector::Parser
   struct Console
+    extend Preparation
     include Helper
 
-    getter kind = "console"
-    @@consoles = Hash(String, MultiModelConsole | SingleModelConsole).from_yaml(Storage.get("consoles.yml"))
+    Parser.section :console
+    @@consoles = Hash(String, MultiModelConsole | SingleModelConsole).from_yaml(Storage.get(SOURCE.path))
     @@overall_pattern : String = @@consoles.values.map(&.regex).join("|")
 
     def initialize(user_agent : String)
@@ -26,8 +27,9 @@ module DeviceDetector::Parser
       property models : Array(SingleModelConsole)
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def consoles : Hash(String, MultiModelConsole | SingleModelConsole)
-      @@consoles
+      @@consoles.transform_values { |rule| CatalogMatching.copy_device_rule(rule, MultiModelConsole) }
     end
 
     def overall_regex : Regex
@@ -37,61 +39,15 @@ module DeviceDetector::Parser
     # Returns the regular-expression sources used by this parser.
     def self.regex_patterns : Array(String)
       patterns = [@@overall_pattern]
-      @@consoles.each_value do |device|
-        patterns << device.regex
-        if device.is_a?(MultiModelConsole)
-          device.models.each { |model| patterns << model.regex }
-        end
-      end
+      @@consoles.each_value { |rule| CatalogMatching.append_device_patterns(patterns, rule, MultiModelConsole) }
       patterns
     end
 
-    # Compiles all console rules into the shared immutable registry.
-    def self.prepare : Nil
-      Helper.prepare_regexes(regex_patterns)
-    end
+    def call : Hash(String, String)
+      result = empty_result
+      return result unless overall_regex =~ @user_agent
 
-    def call
-      detected_console = {"vendor" => "", "model" => ""}
-      return detected_console unless overall_regex =~ @user_agent
-
-      consoles.each do |console|
-        vendor = console[0]
-        device = console[1]
-
-        # --> If device has many models
-        if device.is_a?(MultiModelConsole)
-          if regex(device.regex) =~ @user_agent
-            device.models.each do |model|
-              if regex(model.regex) =~ @user_agent
-                detected_console.merge!({"vendor" => vendor})
-                if capture_groups?(model.model)
-                  filled_name = fill_groups(model.model, model.regex, @user_agent)
-                  detected_console.merge!({"model" => filled_name})
-                else
-                  detected_console.merge!({"model" => model.model})
-                end
-                break
-              end
-            end
-          end
-        end
-
-        # --> If device has many models
-        if device.is_a?(SingleModelConsole)
-          if regex(device.regex) =~ @user_agent
-            detected_console.merge!({"vendor" => vendor})
-            if capture_groups?(device.model)
-              filled_name = fill_groups(device.model, device.regex, @user_agent)
-              detected_console.merge!({"model" => filled_name})
-            else
-              detected_console.merge!({"model" => device.model})
-            end
-          end
-        end
-        break unless detected_console["vendor"].blank?
-      end
-      detected_console
+      CatalogMatching.vendor_model(@@consoles, MultiModelConsole, @user_agent, result)
     end
   end
 end

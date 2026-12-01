@@ -1,5 +1,21 @@
 require "./spec_helper"
 
+describe DeviceDetector::Response do
+  it "keeps one ordered raw result behind structured and flat accessors" do
+    results = [
+      {"browser" => {"name" => "First", "version" => "1"}},
+      {"browser" => {"name" => "Second"}},
+    ]
+    response = DeviceDetector::Response.new(results)
+
+    response.browser.name.should eq("First")
+    response.browser_name.should eq("First")
+    response.raw.first["browser"]["name"] = "Updated"
+    response.browser.name.should eq("Updated")
+    response.browser_version.should eq("1")
+  end
+end
+
 describe "Response" do
   describe "Base methods" do
     user_agent = "Mozilla/5.0 (Windows NT 6.4; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.143 Safari/537.36 Edge/12.0"

@@ -1,10 +1,11 @@
 module DeviceDetector::Parser
   struct Bot
+    extend Preparation
     include Helper
 
-    getter kind = "bot"
-    @@bots = Array(Bot).from_yaml(Storage.get("bots.yml"))
-    @@bot_index = Hash(String, Array(Int32)).from_yaml(Storage.get("index/bots.yml"))
+    Parser.section :bot
+    @@bots = Array(Bot).from_yaml(Storage.get(SOURCE.path))
+    @@bot_index = Hash(String, Array(Int32)).from_yaml(Storage.get(SOURCE.index_path))
 
     BOT_HINTS   = /bot|crawl|spider|archiver|checker|monitor|fetcher|indexer|scanner|scraper|search|validator/i
     COMMON_BOTS = {
@@ -30,8 +31,9 @@ module DeviceDetector::Parser
       property category : String?
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def bots : Array(Bot)
-      @@bots
+      @@bots.dup
     end
 
     # Returns the regular-expression sources used by this parser.
@@ -39,13 +41,9 @@ module DeviceDetector::Parser
       @@bots.map(&.regex)
     end
 
-    # Compiles all bot rules into a shared immutable registry for parallel parsing.
-    def self.prepare : Nil
-      Helper.prepare_regexes(regex_patterns)
-    end
-
+    # Returns a snapshot of the embedded rules for inspection.
     def bot_index : Hash(String, Array(Int32))
-      @@bot_index
+      @@bot_index.clone
     end
 
     def detect_bot(bot, detected_bot)
@@ -56,7 +54,7 @@ module DeviceDetector::Parser
     end
 
     def call
-      detected_bot = {"name" => ""}
+      detected_bot = empty_result
       return detected_bot if human_browser?(@user_agent) && !(BOT_HINTS =~ @user_agent)
 
       COMMON_BOTS.each do |token, name|
@@ -66,24 +64,9 @@ module DeviceDetector::Parser
         end
       end
 
-      token_candidates(bot_index, @user_agent).each do |rule_index|
-        next unless bot = bots[rule_index]?
-
-        candidate_bot = {"name" => ""}
-        next unless detect_bot(bot, candidate_bot)
-
-        bots.each_with_index do |earlier_bot, earlier_index|
-          break if earlier_index >= rule_index
-          return detected_bot if detect_bot(earlier_bot, detected_bot)
-        end
-
-        return candidate_bot
+      CatalogMatching.indexed(@@bots, @@bot_index, @user_agent, detected_bot) do |bot, result|
+        detect_bot(bot, result)
       end
-
-      bots.each do |bot|
-        break if detect_bot(bot, detected_bot)
-      end
-      detected_bot
     end
   end
 end

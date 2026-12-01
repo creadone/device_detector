@@ -7,6 +7,19 @@ CLI_PIXEL_USER_AGENT = "Mozilla/5.0 (Linux; Android 13; Pixel 7 Build/TQ3A) " \
                        "Mobile Safari/537.36"
 CLI_BOT_USER_AGENT = "Mozilla/5.0 (compatible; Googlebot/2.1; +https://www.google.com/bot.html)"
 
+private class FailOnceOutput < IO::Memory
+  @fail_next_write = true
+
+  def write(slice : Bytes) : Nil
+    if @fail_next_write
+      @fail_next_write = false
+      raise IO::Error.new("output is unavailable")
+    end
+
+    super
+  end
+end
+
 private def run_cli(arguments : Array(String), input_text = "")
   input = IO::Memory.new(input_text)
   output = IO::Memory.new
@@ -66,6 +79,66 @@ describe DeviceDetector::CLI::Command do
     ])
   end
 
+  it "emits the same JSONL for serial and parallel batches with mixed input" do
+    arguments = ["--", CLI_BOT_USER_AGENT, "-", CLI_PIXEL_USER_AGENT]
+    serial = run_cli(["--workers=1"] + arguments, "\n  curl/8.0  \r\n")
+    parallel = run_cli(["--workers=4"] + arguments, "\n  curl/8.0  \r\n")
+
+    serial[:status].should eq(0)
+    json_lines(serial[:output]).map(&.["user_agent"].as_s).should eq([
+      CLI_BOT_USER_AGENT, "curl/8.0", CLI_PIXEL_USER_AGENT,
+    ])
+    parallel.should eq(serial)
+  end
+
+  it "finishes a failed parallel batch and can run the same command again" do
+    output = FailOnceOutput.new
+    error = IO::Memory.new
+    command = DeviceDetector::CLI::Command.new(input: IO::Memory.new, output: output, error: error)
+    arguments = ["--workers=2"] + Array.new(80) { |index| "curl/8.#{index}" }
+
+    command.run(arguments).should eq(1)
+    error.to_s.should contain("output is unavailable")
+    command.run(["--workers=2", "curl/9.0", CLI_BOT_USER_AGENT]).should eq(0)
+    json_lines(output.to_s).map(&.["user_agent"].as_s).should eq(["curl/9.0", CLI_BOT_USER_AGENT])
+  end
+
+  it "reuses one CLI execution context across command instances" do
+    3.times do
+      run_cli(["--workers=2", "curl/9.0", CLI_BOT_USER_AGENT])[:status].should eq(0)
+    end
+
+    contexts = 0
+    Fiber::ExecutionContext.each do |context|
+      if context.is_a?(Fiber::ExecutionContext::Parallel) && context.name == "device-detector-cli"
+        contexts += 1
+      end
+    end
+    contexts.should eq(1)
+  end
+
+  it "keeps overlapping batches independent on the same scheduler" do
+    batches = Channel(Tuple(Array(String), String, Int32)).new(2)
+    2.times do |batch|
+      spawn do
+        input = Array.new(12) { |index| "curl/8.#{batch}.#{index}" }
+        result = run_cli(["--workers=2"] + input)
+        batches.send({input, result[:output], result[:status]})
+      end
+    end
+
+    2.times do
+      select
+      when batch = batches.receive
+        input, output, status = batch
+        status.should eq(0)
+        json_lines(output).map(&.["user_agent"].as_s).should eq(input)
+      when timeout(10.seconds)
+        fail("Parallel CLI batch did not finish")
+      end
+    end
+  end
+
   it "reports invalid worker counts" do
     result = run_cli(["--workers", "0", CLI_PIXEL_USER_AGENT])
 
@@ -92,10 +165,12 @@ describe DeviceDetector::CLI::Command do
   end
 
   it "prints the shard version" do
+    version = YAML.parse(File.read(File.join(__DIR__, "../shard.yml")))["version"].as_s
     result = run_cli(["--version"])
 
     result[:status].should eq(0)
-    result[:output].strip.should eq("device-detector #{DeviceDetector::VERSION}")
+    result[:output].strip.should eq("device-detector #{version}")
+    DeviceDetector::VERSION.should eq(version)
     result[:error].should be_empty
   end
 end

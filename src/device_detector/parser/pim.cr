@@ -1,9 +1,10 @@
 module DeviceDetector::Parser
   struct PIM
+    extend Preparation
     include Helper
 
-    getter kind = "pim"
-    @@pims = Array(PIM).from_yaml(Storage.get("pim.yml"))
+    Parser.section :pim
+    @@pims = Array(PIM).from_yaml(Storage.get(SOURCE.path))
     @@overall_pattern : String = @@pims.map(&.regex).join("|")
 
     def initialize(user_agent : String)
@@ -18,8 +19,9 @@ module DeviceDetector::Parser
       property version : String?
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def pims : Array(PIM)
-      @@pims
+      @@pims.dup
     end
 
     def overall_regex : Regex
@@ -32,28 +34,11 @@ module DeviceDetector::Parser
       patterns << @@overall_pattern
     end
 
-    # Compiles all PIM rules into the shared immutable registry.
-    def self.prepare : Nil
-      Helper.prepare_regexes(regex_patterns)
-    end
+    def call : Hash(String, String)
+      result = empty_result
+      return result unless overall_regex =~ @user_agent
 
-    def call
-      detected_pim = {"name" => "", "version" => ""}
-      return detected_pim unless overall_regex =~ @user_agent
-
-      pims.each do |pim|
-        if regex(pim.regex) =~ @user_agent
-          detected_pim.merge!({"name" => pim.name})
-          if capture_groups?(pim.version.to_s)
-            version = fill_groups(pim.version.to_s, pim.regex, @user_agent)
-            detected_pim.merge!({"version" => version})
-          else
-            detected_pim.merge!({"version" => pim.version.to_s})
-          end
-          break
-        end
-      end
-      detected_pim
+      CatalogMatching.versioned_client(@@pims, @user_agent, result)
     end
   end
 end

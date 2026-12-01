@@ -1,16 +1,16 @@
-require "./storage"
-require "./parser"
 require "./setting"
 require "./response"
 
 module DeviceDetector
+  # Runs the selected parser stack against a single User-Agent.
   struct Detector
-    alias Result = Hash(String, Hash(String, String))
+    alias Result = Response::SectionResult
 
     def initialize(@user_agent : String)
     end
 
-    def parse(stack)
+    # Runs parsers in stack order. Each parser exposes `new(String)`, `kind`, and `call`.
+    def parse(stack) : Response
       result = [] of Result
 
       stack.each do |parser|
@@ -21,14 +21,16 @@ module DeviceDetector
       Response.new(result)
     end
 
-    macro method_missing(m)
-      {% if m.name.id.stringify == "call" %}
-        stack = Setting::FULL
-      {% else %}
-        stack = Setting::{{m.name.id.stringify.upcase.id}}
-      {% end %}
+    def call : Response
+      full
+    end
 
-      parse(stack)
+    def full : Response
+      parse(Setting::FULL)
+    end
+
+    def lite : Response
+      parse(Setting::LITE)
     end
   end
 end

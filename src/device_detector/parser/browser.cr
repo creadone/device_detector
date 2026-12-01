@@ -1,10 +1,11 @@
 module DeviceDetector::Parser
   struct Browser
+    extend Preparation
     include Helper
 
-    getter kind = "browser"
-    @@browsers = Array(Browser).from_yaml(Storage.get("browsers.yml"))
-    @@browser_index = Hash(String, Array(Int32)).from_yaml(Storage.get("index/browsers.yml"))
+    Parser.section :browser
+    @@browsers = Array(Browser).from_yaml(Storage.get(SOURCE.path))
+    @@browser_index = Hash(String, Array(Int32)).from_yaml(Storage.get(SOURCE.index_path))
 
     BROWSER_HINTS      = /AppleWebKit|Chrome|Safari|Firefox|Edge|Edg|MSIE|Trident|Opera|OPR|YaBrowser|UCBrowser|SamsungBrowser|Vivaldi/i
     EDGE_SPARTAN_REGEX = /(?<!motorola )Edge[ \/](\d+[\.\d]+)/i
@@ -26,22 +27,19 @@ module DeviceDetector::Parser
       property version : (String | Int32 | Float32)?
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def browsers : Array(Browser)
-      @@browsers
+      @@browsers.dup
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def browser_index : Hash(String, Array(Int32))
-      @@browser_index
+      @@browser_index.clone
     end
 
     # Returns the regular-expression sources used by this parser.
     def self.regex_patterns : Array(String)
       @@browsers.map(&.regex)
-    end
-
-    # Compiles all browser rules into the shared immutable registry.
-    def self.prepare : Nil
-      Helper.prepare_regexes(regex_patterns)
     end
 
     def browser_result(name, version)
@@ -89,45 +87,25 @@ module DeviceDetector::Parser
     def detect_browser(browser, detected_browser)
       return false unless regex(browser.regex) =~ @user_agent
 
-      detected_browser.merge!({"name" => browser.name})
+      detected_browser["name"] = browser.name
       if version = browser.version
-        if capture_groups?(version.to_s)
-          version = fill_groups(version.to_s, browser.regex, @user_agent)
-          detected_browser.merge!({"version" => version})
-        else
-          detected_browser.merge!({"version" => version.to_s})
-        end
+        detected_browser["version"] = expand_captures(version.to_s, browser.regex, @user_agent)
       end
 
       true
     end
 
     def call
-      detected_browser = {"name" => "", "version" => ""}
+      detected_browser = empty_result
       return detected_browser unless BROWSER_HINTS =~ @user_agent
 
       if detected = common_browser
         return detected
       end
 
-      token_candidates(browser_index, @user_agent).each do |rule_index|
-        next unless browser = browsers[rule_index]?
-
-        candidate_browser = {"name" => "", "version" => ""}
-        next unless detect_browser(browser, candidate_browser)
-
-        browsers.each_with_index do |earlier_browser, earlier_index|
-          break if earlier_index >= rule_index
-          return detected_browser if detect_browser(earlier_browser, detected_browser)
-        end
-
-        return candidate_browser
+      CatalogMatching.indexed(@@browsers, @@browser_index, @user_agent, detected_browser) do |browser, result|
+        detect_browser(browser, result)
       end
-
-      browsers.each do |browser|
-        break if detect_browser(browser, detected_browser)
-      end
-      detected_browser
     end
   end
 end
