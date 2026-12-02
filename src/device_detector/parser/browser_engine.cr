@@ -1,7 +1,8 @@
 module DeviceDetector::Parser
   struct BrowserEngine
-    getter kind = "browser_engine"
-    @@engines = Array(Engine).from_yaml(Storage.get("browser_engine.yml"))
+    extend Preparation
+    Parser.section :browser_engine
+    @@engines = Array(Engine).from_yaml(Storage.get(SOURCE.path))
     @@overall_pattern : String = @@engines.map(&.regex).join("|")
 
     def initialize(user_agent : String)
@@ -15,8 +16,9 @@ module DeviceDetector::Parser
       property name : String
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def engines : Array(Engine)
-      @@engines
+      @@engines.dup
     end
 
     def overall_regex : Regex
@@ -29,16 +31,11 @@ module DeviceDetector::Parser
       patterns << @@overall_pattern
     end
 
-    # Compiles all browser-engine rules into the shared immutable registry.
-    def self.prepare : Nil
-      Helper.prepare_regexes(regex_patterns)
-    end
-
     def call
-      detected_engine = {"name" => ""}
+      detected_engine = empty_result
       return detected_engine unless overall_regex =~ @user_agent
 
-      engines.each do |engine|
+      @@engines.each do |engine|
         if Helper.regex(engine.regex) =~ @user_agent
           detected_engine.merge!({"name" => engine.name})
           break

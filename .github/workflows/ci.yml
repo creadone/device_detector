@@ -1,0 +1,30 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: "1.21"
+      - run: shards install
+      - run: crystal tool format --check src spec script bench/raw_response.cr
+      - name: Build Ameba
+        run: |
+          mkdir -p bin
+          crystal build -o bin/ameba lib/ameba/bin/ameba.cr
+      - run: bin/ameba
+      - run: crystal spec
+      - run: crystal run script/update_regexes.cr -- --check
+      - run: shards build device-detector --release

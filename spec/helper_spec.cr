@@ -12,6 +12,50 @@ describe "Helper" do
     DeviceDetector::Helper.fill_groups("version $1", "Browser/(\\d+\\.\\d+)", user_agent).should eq("version 123.45")
   end
 
+  it "shares prepared expressions between the helper and included parser methods" do
+    pattern = "SharedBrowser/(\\d+)"
+    DeviceDetector::Helper.prepare_regexes([pattern])
+    context = Fiber::ExecutionContext::Parallel.new("shared-regex-spec", 2)
+    compiled = Channel(Regex).new(1)
+
+    context.spawn do
+      compiled.send(DeviceDetector::Parser::Browser.new("").regex(pattern))
+    end
+
+    compiled.receive.same?(DeviceDetector::Helper.regex(pattern)).should be_true
+    DeviceDetector::Helper.regex(pattern, DeviceDetector::Setting::REGEX_OPTS)
+      .same?(DeviceDetector::Helper.regex(pattern)).should be_true
+  end
+
+  it "keeps explicit regex options distinct and reuses their prepared entry" do
+    pattern = "SharedOptions/(\\d+)"
+    options = Regex::Options::None
+    DeviceDetector::Helper.prepare_regexes([pattern], options)
+
+    explicit = DeviceDetector::Helper.regex(pattern, options)
+    explicit.matches?("sharedoptions/42").should be_false
+    DeviceDetector::Helper.regex(pattern).matches?("sharedoptions/42").should be_true
+    DeviceDetector::Parser::Browser.new("").regex(pattern, options).same?(explicit).should be_true
+  end
+
+  it "keeps the previous snapshot when preparation fails and allows retry" do
+    committed = "ExistingSnapshot/(\\d+)"
+    pending = "NextSnapshot/(\\d+)"
+    DeviceDetector::Helper.prepare_regexes([committed])
+    prepared = DeviceDetector::Helper.regex(committed)
+    fallback = DeviceDetector::Helper.regex(pending)
+
+    expect_raises(ArgumentError) do
+      DeviceDetector::Helper.prepare_regexes([pending, "["])
+    end
+
+    DeviceDetector::Helper.regex(committed).same?(prepared).should be_true
+    DeviceDetector::Helper.regex(pending).same?(fallback).should be_true
+
+    DeviceDetector::Helper.prepare_regexes([pending])
+    DeviceDetector::Helper.regex(pending).same?(fallback).should be_false
+  end
+
   it "matches prepared regular expressions across parallel workers" do
     pattern = "PreparedBrowser/(\\d+\\.\\d+)"
     DeviceDetector::Helper.prepare_regexes([pattern])

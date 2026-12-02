@@ -2,7 +2,7 @@ require "../../device_detector"
 require "fiber/execution_context"
 require "json"
 require "option_parser"
-require "wait_group"
+require "sync"
 
 module DeviceDetector::CLI
   # Implements the `device-detector` command without terminating the process,
@@ -10,7 +10,9 @@ module DeviceDetector::CLI
   class Command
     DEFAULT_WORKERS = System.cpu_count
 
-    private record WorkItem, index : Int32, user_agent : String
+    private PARALLEL_CONTEXT = Fiber::ExecutionContext::Parallel.new("device-detector-cli", DEFAULT_WORKERS)
+    private CONTEXT_LOCK     = Sync::Mutex.new
+
     private record ParseResult, index : Int32, json : String, error : String?
 
     def initialize(
@@ -120,36 +122,39 @@ module DeviceDetector::CLI
     end
 
     private def parse_parallel(user_agents : Array(String), worker_count : Int32) : Bool
-      channel_capacity = worker_count * 2
-      jobs = Channel(WorkItem).new(channel_capacity)
-      results = Channel(ParseResult).new(channel_capacity)
-      producer_done = WaitGroup.new(1)
-      workers_done = WaitGroup.new(worker_count)
-      context = Fiber::ExecutionContext::Parallel.new("device-detector-cli", worker_count)
+      # Crystal registers contexts for the life of the process. Reuse the
+      # scheduler across commands while keeping each batch's worker limit.
+      CONTEXT_LOCK.synchronize do
+        PARALLEL_CONTEXT.resize(worker_count) if worker_count > PARALLEL_CONTEXT.capacity
+      end
+      count = user_agents.size
+      results = Channel(ParseResult).new(Math.min(worker_count.to_i64 * 2, count).to_i)
+      next_job = Atomic(Int64).new(0)
+      workers_left = Atomic(Int32).new(worker_count)
 
       worker_count.times do
-        context.spawn do
-          while item = jobs.receive?
-            results.send(parse_one(item.index, item.user_agent))
+        PARALLEL_CONTEXT.spawn do
+          loop do
+            index = next_job.add(1, :relaxed)
+            break if index >= count
+
+            results.send(parse_one(index.to_i, user_agents[index]))
           end
         ensure
-          workers_done.done
+          results.close if workers_left.sub(1, :acquire_release) == 1
         end
       end
 
-      spawn do
-        user_agents.each_with_index do |user_agent, index|
-          jobs.send(WorkItem.new(index, user_agent))
-        end
+      begin
+        emit_in_order(results, count)
       ensure
-        jobs.close
-        producer_done.done
+        # An output failure stops new work. Drain in-flight results so even
+        # blocked senders can exit before the command returns.
+        next_job.set(count.to_i64, :relaxed)
+        loop do
+          break unless results.receive?
+        end
       end
-
-      success = emit_in_order(results, user_agents.size)
-      producer_done.wait
-      workers_done.wait
-      success
     end
 
     private def emit_in_order(results : Channel(ParseResult), count : Int32) : Bool
@@ -157,8 +162,7 @@ module DeviceDetector::CLI
       next_index = 0
       success = true
 
-      count.times do
-        result = results.receive
+      while result = results.receive?
         pending[result.index] = result
 
         while current = pending.delete(next_index)
@@ -167,6 +171,8 @@ module DeviceDetector::CLI
           next_index += 1
         end
       end
+
+      raise "Parallel parsing stopped after #{next_index} of #{count} inputs" if next_index != count
 
       success
     end

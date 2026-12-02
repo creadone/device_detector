@@ -1,9 +1,10 @@
 module DeviceDetector::Parser
   struct FeedReader
+    extend Preparation
     include Helper
 
-    getter kind = "feed_reader"
-    @@readers = Array(Reader).from_yaml(Storage.get("feed_readers.yml"))
+    Parser.section :feed_reader
+    @@readers = Array(Reader).from_yaml(Storage.get(SOURCE.path))
     @@overall_pattern : String = @@readers.map(&.regex).join("|")
 
     def initialize(user_agent : String)
@@ -18,8 +19,9 @@ module DeviceDetector::Parser
       property version : String?
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def readers : Array(Reader)
-      @@readers
+      @@readers.dup
     end
 
     def overall_regex : Regex
@@ -32,28 +34,11 @@ module DeviceDetector::Parser
       patterns << @@overall_pattern
     end
 
-    # Compiles all feed-reader rules into the shared immutable registry.
-    def self.prepare : Nil
-      Helper.prepare_regexes(regex_patterns)
-    end
+    def call : Hash(String, String)
+      result = empty_result
+      return result unless overall_regex =~ @user_agent
 
-    def call
-      detected_reader = {"name" => "", "version" => ""}
-      return detected_reader unless overall_regex =~ @user_agent
-
-      readers.each do |reader|
-        if regex(reader.regex) =~ @user_agent
-          detected_reader.merge!({"name" => reader.name})
-          if capture_groups?(reader.version.to_s)
-            version = fill_groups(reader.version.to_s, reader.regex, @user_agent)
-            detected_reader.merge!({"version" => version.to_s})
-          else
-            detected_reader.merge!({"version" => reader.version.to_s})
-          end
-          break
-        end
-      end
-      detected_reader
+      CatalogMatching.versioned_client(@@readers, @user_agent, result)
     end
   end
 end

@@ -1,9 +1,10 @@
 module DeviceDetector::Parser
   struct Library
+    extend Preparation
     include Helper
 
-    getter kind = "library"
-    @@libraries = Array(Library).from_yaml(Storage.get("libraries.yml"))
+    Parser.section :library
+    @@libraries = Array(Library).from_yaml(Storage.get(SOURCE.path))
 
     LIBRARY_HINTS = /curl|libcurl|wget|python|java|okhttp|httpclient|http.rb|Go-http-client|axios|node|ruby|perl|php|postman/i
 
@@ -19,8 +20,9 @@ module DeviceDetector::Parser
       property version : String?
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def libraries : Array(Library)
-      @@libraries
+      @@libraries.dup
     end
 
     # Returns the regular-expression sources used by this parser.
@@ -28,28 +30,13 @@ module DeviceDetector::Parser
       @@libraries.map(&.regex)
     end
 
-    # Compiles all library-client rules into the shared immutable registry.
-    def self.prepare : Nil
-      Helper.prepare_regexes(regex_patterns)
-    end
-
-    def call
-      detected_library = {"name" => "", "version" => ""}
-      return detected_library if human_browser?(@user_agent) && !(LIBRARY_HINTS =~ @user_agent)
-
-      libraries.each do |library|
-        if regex(library.regex) =~ @user_agent
-          detected_library.merge!({"name" => library.name})
-          if capture_groups?(library.version.to_s)
-            version = fill_groups(library.version.to_s, library.regex, @user_agent)
-            detected_library.merge!({"version" => version})
-          else
-            detected_library.merge!({"version" => library.version.to_s})
-          end
-          break
-        end
+    def call : Hash(String, String)
+      result = empty_result
+      if human_browser?(@user_agent) && !(LIBRARY_HINTS =~ @user_agent)
+        return result
       end
-      detected_library
+
+      CatalogMatching.versioned_client(@@libraries, @user_agent, result)
     end
   end
 end

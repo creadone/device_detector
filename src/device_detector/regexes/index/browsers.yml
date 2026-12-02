@@ -1,1568 +1,1622 @@
+115:
+  - 98
 115browser:
-  - 239
+  - 245
+149:
+  - 98
 20browser:
-  - 3
-  - 188
-  - 369
-  - 433
-  - 486
-  - 602
-20coast:
-  - 585
-20earth:
-  - 542
-20mini:
-  - 405
-20preview:
-  - 587
-20pro:
-  - 542
-20technology:
-  - 587
-20touch:
-  - 397
-  - 398
-360:
-  - 307
-  - 309
-537:
-  - 109
-  - 308
-537.+chrome:
-  - 183
-7654browser:
-  - 152
-7star:
-  - 280
-80.:
-  - 407
-  - 408
-a-z0-9:
-  - 389
-a-za-z0-9:
-  - 323
-abb:
-  - 127
-abrowse:
-  - 523
-acheetahi:
-  - 467
-acoo:
-  - 64
-adg:
-  - 235
-agentweb.+ucbrowser:
-  - 161
-ailw:
-  - 437
-airfind:
-  - 101
-  - 247
-airsearch:
-  - 247
-airwatch:
-  - 233
-airwatchbrowser:
-  - 233
-aldi:
-  - 425
-aloha:
-  - 318
-alohabrowser:
-  - 316
-  - 317
-alohalite:
-  - 250
-alpha:
-  - 423
-altibrowser:
-  - 11
-alva:
-  - 106
-amaya:
-  - 524
-amiga-aweb:
-  - 526
-amigavoyager:
-  - 525
-android:
-  - 183
-  - 198
-  - 323
-  - 466
-  - 583
-android-mobile:
-  - 24
-antfresco:
-  - 378
-antgalio:
-  - 379
-aol:
-  - 234
-aolshield:
-  - 299
-  - 300
-aphone:
-  - 309
-aplix_.:
-  - 65
-app:
-  - 87
-  - 317
-  - 424
-apple:
-  - 591
-  - 593
-applecoremedia:
-  - 591
-applewebkit.+:
-  - 568
-arcmobile2:
-  - 102
-arcticfox:
-  - 352
-arkweb:
-  - 284
-  - 285
-  - 286
-  - 365
-  - 509
-arora:
-  - 527
-artisreader:
   - 7
-arvin:
-  - 147
-ask:
-  - 75
-asw:
-  - 321
-  - 322
-atlas:
-  - 252
-atom:
-  - 240
-atomicbrowser:
-  - 332
-att:
-  - 402
-authenticationservicesagent:
-  - 593
-authenticationservicescore:
-  - 593
-avant:
-  - 329
-avast:
-  - 321
-  - 322
-avg:
-  - 243
-avira:
-  - 174
-awesomium:
-  - 32
-awox:
-  - 190
-baidubrowser:
-  - 417
-baiduhd:
-  - 417
-bang:
-  - 76
-banglabrowser:
-  - 180
-basilisk:
-  - 271
-bb10:
-  - 581
-bdbrowser:
-  - 417
-beaker:
-  - 293
-beamrise:
-  - 261
-beonex:
-  - 528
-beta:
-  - 309
-  - 423
-bidubrowser:
-  - 418
-biyubi:
-  - 187
-blackberry:
-  - 581
-blackhawk:
-  - 256
-blazer:
-  - 514
-bline:
-  - 529
-bloket:
-  - 114
-bluebrowser:
-  - 491
-bluefy:
-  - 70
-bonecho:
-  - 377
-bonsai-browser:
-  - 143
-book:
-  - 509
-  - 510
-borealis:
-  - 211
-brave:
-  - 334
-  - 335
-briskbard:
-  - 172
-bro:
-  - 488
-browlser:
-  - 582
-browser:
-  - 0
-  - 4
-  - 21
-  - 27
-  - 30
-  - 38
-  - 41
-  - 64
-  - 65
-  - 75
-  - 87
-  - 101
-  - 109
   - 112
-  - 113
-  - 115
-  - 134
-  - 135
-  - 149
-  - 173
-  - 189
-  - 190
-  - 196
-  - 233
-  - 236
-  - 259
-  - 275
-  - 282
-  - 289
-  - 290
-  - 293
-  - 309
-  - 326
-  - 327
-  - 329
-  - 345
-  - 361
-  - 365
-  - 366
-  - 370
-  - 389
-  - 424
-  - 428
-  - 447
-  - 452
-  - 454
-  - 455
-  - 465
-  - 477
-  - 492
-  - 495
-  - 496
-  - 512
-  - 537
-  - 548
-  - 566
-  - 570
-  - 578
-  - 601
-browser.:
-  - 360
-  - 363
-browserng:
-  - 481
-browserpro:
-  - 188
-browsex:
-  - 530
-browzar:
-  - 208
-bunjalloo:
-  - 333
-buscari:
-  - 6
-byffox:
-  - 160
-camino:
-  - 313
-catalyst:
-  - 82
-ccleaner:
-  - 249
-centaury:
-  - 354
-cfnetwork:
-  - 118
-  - 120
-  - 301
-  - 369
-  - 393
-  - 397
-  - 398
-  - 399
-  - 405
-  - 585
-chanjetcloud:
-  - 136
-charon:
-  - 531
-chedot:
-  - 156
-cheshire:
-  - 532
-chimlac:
-  - 193
-chimlac_browser:
-  - 193
-chrome:
-  - 116
-  - 117
-  - 131
-  - 135
-  - 148
-  - 157
-  - 161
-  - 167
-  - 198
-  - 206
-  - 226
-  - 276
-  - 277
-  - 295
-  - 299
-  - 316
-  - 319
-  - 323
-  - 331
-  - 334
-  - 335
-  - 391
-  - 439
-  - 460
-  - 468
-  - 470
-  - 472
-  - 500
-  - 501
-  - 504
-  - 509
-  - 510
-chrome.+:
-  - 321
-  - 432
-chrome.+briskbard:
-  - 171
-chrome.+maxthon:
-  - 431
-chrome.+midori:
-  - 428
-chrome.+opera:
+  - 194
+  - 380
+  - 444
+  - 497
+  - 613
+20coast:
+  - 596
+20earth:
+  - 553
+20mini:
+  - 416
+20preview:
+  - 598
+20private:
+  - 112
+20pro:
+  - 553
+20technology:
+  - 598
+20touch:
+  - 408
   - 409
-chrome.+otter:
-  - 176
-chrome.+safari:
-  - 308
-chrome.+smooz:
-  - 178
-chrome.+sznprohlizec:
-  - 462
-chrome.+uc:
-  - 361
-  - 370
-chromeframe:
-  - 505
-chromeplus:
-  - 413
-chromium:
-  - 90
+360:
+  - 313
+  - 315
+  - 316
+537:
+  - 114
+  - 314
+537.+chrome:
+  - 189
+7654browser:
   - 157
-  - 506
-  - 507
-classilla:
-  - 51
-client:
-  - 543
-cliqz:
-  - 216
-coast:
-  - 584
-coc_coc_browser:
-  - 449
-coccoc:
-  - 449
-coccocbrowser:
-  - 449
-colibri:
-  - 220
-columbus:
-  - 56
-com:
-  - 75
-  - 87
-  - 101
-  - 196
-  - 247
-  - 289
-  - 454
-  - 593
-cometbird:
-  - 341
-comodo:
-  - 412
-conkeror:
-  - 414
-coolnovo:
-  - 411
-cornowser:
-  - 181
-corp:
-  - 422
-cosbrowser:
-  - 265
-cpu:
-  - 591
-cravingexplorer:
-  - 163
-crazy:
-  - 548
-crios:
-  - 503
-crmo:
-  - 502
-crusta:
-  - 266
-cunaguaro:
-  - 349
-cyberfox:
-  - 356
-cybrowser:
-  - 130
-darwin:
-  - 369
-  - 393
-  - 585
-dbrowser:
-  - 138
-  - 533
-ddg:
-  - 450
-ddg-android-:
-  - 451
-ddg_android:
-  - 451
-decentr:
-  - 124
-deepnet:
-  - 328
-degdegan:
-  - 154
-deledaofamily:
-  - 158
-deledaopersonal:
-  - 158
-deltabrowser:
-  - 247
-deskbrowse:
-  - 164
-dezor:
-  - 20
-diigobrowser:
-  - 68
-dillo:
+7star:
+  - 286
+80.:
+  - 418
+  - 419
+a-z0-9:
+  - 400
+a-za-z0-9:
+  - 330
+abb:
+  - 132
+abrowse:
   - 534
-docomo:
-  - 100
-dolfin:
+acheetahi:
+  - 478
+acoo:
+  - 68
+adg:
+  - 241
+agentweb.+ucbrowser:
+  - 167
+ailw:
+  - 448
+airfind:
+  - 105
+  - 253
+airsearch:
+  - 253
+airwatch:
+  - 239
+airwatchbrowser:
+  - 239
+aldi:
+  - 436
+alitephone:
+  - 316
+aloha:
+  - 325
+alohabrowser:
+  - 323
+  - 324
+alohalite:
+  - 256
+alpha:
+  - 434
+altibrowser:
+  - 15
+alva:
+  - 110
+amaya:
   - 535
-dolphin:
-  - 535
-donerbrowser:
-  - 87
-dooble:
-  - 387
-dorado:
-  - 595
-dotbrowser:
-  - 162
-dragon:
-  - 412
-dt-browser:
-  - 350
-dtb:
-  - 350
-duckduckgo:
-  - 450
-earth:
-  - 542
-  - 544
-eastbrowser:
-  - 60
-ecosia:
-  - 466
-edg:
+amiga-aweb:
+  - 537
+amigavoyager:
+  - 536
+android:
+  - 189
+  - 204
+  - 330
+  - 462
+  - 477
+  - 594
+android-mobile:
+  - 28
+antfresco:
+  - 389
+antgalio:
+  - 390
+aol:
+  - 240
+aolshield:
   - 305
   - 306
-edga:
-  - 304
-edge:
-  - 301
-  - 302
-edgios:
-  - 303
-edgw:
-  - 148
-edition:
-  - 91
-  - 407
-ekioh:
-  - 185
-element:
-  - 537
-elements:
-  - 236
-elinks:
-  - 536
-embider:
-  - 573
-eolie:
-  - 49
-epic:
-  - 324
-epiphany:
-  - 441
-escape:
-  - 380
-espial:
-  - 380
-eudoraweb:
-  - 48
-eui:
-  - 455
-explorer:
-  - 328
-  - 460
-  - 557
-ezbrowser:
-  - 538
-falkon:
-  - 253
-faux:
-  - 262
-fennec:
-  - 325
-fget:
-  - 98
-firebird:
-  - 539
-firefox:
-  - 217
-  - 357
-  - 372
-  - 373
-  - 375
-  - 376
-firefox.:
-  - 326
-firefox.+uckai:
-  - 371
-firesendbrowser:
-  - 5
-fireweb:
-  - 382
-  - 383
-flashbrowser:
-  - 145
-flast:
-  - 169
-flock:
-  - 343
-floorp:
-  - 122
-flow:
-  - 183
-  - 184
-fluid:
-  - 540
-flyflow:
-  - 417
-focus:
-  - 355
-freeu:
-  - 269
-fxios:
-  - 374
-galeon:
-  - 541
-gameoverlay:
-  - 238
-ghostery:
-  - 215
-ginxdroid:
-  - 173
-glassbrowser:
-  - 231
-goanna.:
-  - 339
-gobrowser:
-  - 480
-goggalaxyclient:
-  - 600
-goku-ios:
-  - 74
-google:
-  - 542
-  - 544
-googleearth:
-  - 543
-gost:
-  - 157
-granparadiso:
-  - 377
-greenbrowser:
-  - 57
-harman_browser:
-  - 142
-harmony360browser:
-  - 282
-hasbrowser:
-  - 159
-hawk:
-  - 267
-  - 268
-hbpc:
-  - 283
-  - 288
-headless:
-  - 305
-headlesschrome:
-  - 305
-  - 508
-helio:
-  - 151
-heytapbrowser:
-  - 9
-hibrowser:
-  - 129
-hmos:
-  - 289
-hola:
-  - 277
-hone:
-  - 420
-honorbrowser:
-  - 416
-hotjava:
-  - 545
-hpw:
-  - 516
-huawei:
-  - 289
-huaweibrowser:
-  - 284
-  - 286
-  - 287
-i18n:
-  - 417
-ibrowse:
-  - 476
-ibrowser:
-  - 474
-  - 475
-icab:
-  - 547
-icabmobile:
-  - 546
-icecat:
-  - 311
-icedragon:
-  - 342
-iceweasel:
-  - 337
-iemobile:
-  - 549
-iii:
-  - 12
-ilunascapelite:
-  - 225
-impervious:
-  - 83
-inet:
-  - 30
-inhouse:
-  - 433
-inspectbrowser:
-  - 111
-internet:
-  - 27
-  - 557
-internetbrowser:
-  - 389
-ios:
-  - 67
-  - 97
-  - 203
-  - 466
-  - 589
-ipad:
-  - 97
-  - 188
-  - 500
-  - 588
-  - 591
-iphone:
-  - 97
-  - 433
-  - 500
-  - 588
-  - 591
-ipod:
-  - 588
-  - 591
-iridium:
-  - 336
-iron:
-  - 439
-  - 440
-isivioo:
-  - 458
-itop:
-  - 498
-japan:
-  - 492
-jasmine:
-  - 519
-javafx:
-  - 155
-jig:
-  - 345
-jigbrowserplus:
-  - 344
-jio:
-  - 275
-juzibrowser:
-  - 79
-k-meleon:
-  - 559
-k-ninja:
-  - 58
-kapiko:
-  - 346
-kazehakase:
-  - 351
-keepsafe:
-  - 112
-kindle:
-  - 558
-kinza:
-  - 260
-kitt:
-  - 42
-kiwi:
-  - 470
-klar:
-  - 355
-kode:
-  - 203
-konqueror:
-  - 415
-kuaiso:
-  - 280
-kun:
-  - 36
-kylo:
-  - 347
-ladybird:
-  - 41
-lagatos-browser:
-  - 140
-lbbrowser:
-  - 443
-lebrowser:
-  - 468
-  - 469
-leganbrowser:
-  - 63
-lexi:
-  - 121
-libjs:
-  - 41
-libweb:
-  - 41
-liebaofast:
-  - 442
-light:
-  - 237
-lightpanda:
-  - 2
-lilo:
-  - 119
-  - 120
-links:
-  - 560
-liri:
-  - 55
-lite:
-  - 0
-  - 421
-lmw:
-  - 436
-lolifox:
-  - 165
-lorentz:
-  - 377
-lotus:
-  - 78
-lovense:
-  - 246
-ltbrowser:
-  - 139
-luakit:
-  - 561
-lulumi-browser:
-  - 223
-lunascape:
-  - 226
-  - 227
-lynx:
-  - 520
-mac:
-  - 500
-macintosh:
-  - 594
-maemo:
-  - 327
-managedbrowser:
-  - 77
-mandarin:
-  - 149
-maple:
-  - 12
-maui:
-  - 601
-maxbrowser:
-  - 45
-maxthon:
-  - 432
-  - 433
-  - 434
-mb2345browser:
-  - 471
-mcent:
-  - 254
-mercury:
-  - 430
-meta:
-  - 103
-mib:
-  - 29
-midori:
-  - 429
-minefield:
-  - 377
-mini:
-  - 361
-  - 402
-  - 446
-  - 474
-mini.+version:
-  - 403
-minimo:
-  - 257
-mint:
-  - 465
-miuibrowser:
-  - 448
-mixerbox-browser:
-  - 47
-mms:
-  - 395
-mobi:
-  - 401
-mobi.+version:
-  - 394
-mobicip:
-  - 312
-mobile.:
-  - 590
-mobile.+opr:
-  - 394
-mobileiron:
-  - 438
-mobilelenovobrowser:
-  - 468
-mobilesafari:
-  - 588
-mogok:
-  - 66
-monumentbrowser:
-  - 490
-moon:
-  - 91
-motorola:
-  - 302
-motorolawebkit.:
-  - 29
-mrchrome:
-  - 331
-msie:
-  - 550
-  - 555
-msie.:
-  - 551
-  - 552
-  - 553
-mspie:
-  - 557
-mxbrowser:
-  - 432
-  - 433
-mxios:
-  - 433
-mxnitro:
-  - 281
-myie2:
-  - 434
-mypal:
-  - 353
-mysudo:
-  - 4
-mzbrowser:
-  - 264
-naenarabrowser:
-  - 37
-namoroka:
-  - 377
-navegador:
-  - 109
-navigateur:
-  - 200
-navigator:
-  - 382
-  - 384
-ncsa_mosaic:
-  - 521
-ndex:
-  - 424
-netfont-:
-  - 566
-netfront:
-  - 566
-  - 567
-netfrontlifebrowser:
-  - 565
-netpositive:
-  - 569
-netscape6:
-  - 384
-netsurf:
-  - 596
-network:
-  - 589
-  - 593
-networking:
-  - 593
-networkingextension:
-  - 589
-  - 593
-next:
-  - 407
-next.+version:
-  - 406
-nfsbrowser:
-  - 210
-ninesky:
-  - 24
-ninetails:
-  - 80
-nintendo:
-  - 568
-nintendobrowser:
-  - 564
-nokia:
-  - 485
-nokia-communicator-www-browser:
-  - 481
-nokiabrowser:
-  - 481
-nook:
-  - 38
-normalized:
-  - 97
-norton:
-  - 107
-novarra-vision:
-  - 71
-noxbrowser:
-  - 270
-ntentbrowser:
-  - 487
-nuanti:
-  - 103
-nuviu:
-  - 99
-obigo:
-  - 389
-  - 390
-oceanhero:
-  - 205
-oculusbrowser:
-  - 274
-odd:
-  - 108
-odin:
-  - 194
-odyssey:
-  - 570
-offbyone:
-  - 571
-ohhaibrowser:
-  - 229
-ojr:
-  - 21
-omi:
-  - 396
-omniweb:
-  - 562
-onbrowserlite:
+aphone:
+  - 315
+aplix_.:
   - 69
-onebrowser:
-  - 479
-openfin:
-  - 493
-openwave:
-  - 478
-opera:
-  - 376
-  - 393
-  - 394
-  - 397
-  - 398
-  - 399
-  - 401
-  - 402
-  - 403
-  - 405
-  - 407
-  - 408
-  - 585
-opera.+edition:
-  - 406
-opios:
-  - 404
-oppobrowser:
-  - 330
-opr:
-  - 407
-  - 408
-opt:
-  - 400
-orca:
-  - 182
-ordissimo:
-  - 248
-oreganmediabrowser:
-  - 572
-oregano:
-  - 572
-origin:
-  - 348
-origyn:
-  - 259
-otter:
-  - 177
-owb:
-  - 570
-pages:
-  - 275
-palemoon:
-  - 339
-  - 340
-palmscape:
-  - 518
-perfect:
-  - 188
-perk:
-  - 25
-phantom:
-  - 189
-phoenix:
-  - 563
-phx:
-  - 213
-pibrowser:
-  - 166
-picobrowser:
-  - 105
-playbook:
-  - 581
-playfreebrowser:
-  - 192
-playstation:
-  - 568
-plus:
-  - 543
-pocket:
-  - 557
-pocketbook:
-  - 511
-polaris:
-  - 573
-polarity:
-  - 385
-polybrowser:
-  - 170
-polypane:
-  - 228
-portable:
-  - 432
-pre:
-  - 515
-presearch:
-  - 26
-prism:
-  - 31
-privacybrowser:
-  - 18
-privacywall:
-  - 214
-private:
-  - 135
-pro:
-  - 542
-  - 543
-proxyfox:
-  - 17
-psi-secure-browser:
-  - 141
-puffin:
+app:
+  - 91
+  - 324
   - 435
-  - 436
-  - 437
-qazweb:
-  - 153
-qihoobrowserhd:
-  - 307
-qihu:
-  - 307
-qiyu:
-  - 61
-qqbrowser:
-  - 446
-qqbrowserlite:
-  - 445
-qtweb:
-  - 27
-qtwebengine:
-  - 497
-quark:
-  - 489
-quarkpc:
-  - 10
-quiche:
-  - 3
-quick:
-  - 91
-quickbrowser:
-  - 268
-qupzilla:
-  - 386
-qutebrowser:
-  - 167
-  - 168
-qwant:
-  - 297
-qwantios:
-  - 294
-qwantmobile:
-  - 295
-  - 296
-rakutenbrowser:
-  - 84
-rakutenwebsearch:
-  - 85
-raspbian:
-  - 90
-rcatorexplorer:
-  - 14
-realmebrowser:
+apple:
+  - 602
+  - 604
+apple-:
+  - 602
+applecoremedia:
+  - 602
+  - 605
+applewebkit.+:
+  - 579
+arcmobile2:
+  - 106
+arcticfox:
+  - 363
+arkweb:
+  - 290
+  - 291
   - 292
-rekonq:
-  - 410
-reqwirelessweb:
-  - 133
-roccat:
-  - 33
-rocket:
-  - 459
-rockmelt:
-  - 381
-rokubrowser:
-  - 104
-rowser:
-  - 453
-s40ovibrowser:
-  - 484
-safe:
-  - 418
-safebrowser:
-  - 499
-safer:
-  - 321
-  - 322
-sailfishbrowser:
-  - 310
-salamweb:
-  - 255
-samanthadoubao:
-  - 8
-samsung:
-  - 452
-sberbrowser:
-  - 89
-scout:
-  - 174
-search:
-  - 91
-  - 424
-seb:
-  - 219
-secure:
-  - 146
-securebrowser:
-  - 22
-  - 321
-  - 322
-seewobrowser:
-  - 202
-semc-browser:
-  - 574
-series60:
-  - 482
-  - 483
-servo.:
-  - 372
-  - 375
-sfb:
-  - 453
-sfive:
-  - 198
-sfive_ios:
-  - 199
-shiira:
-  - 575
-shiretoko:
-  - 377
-silk:
-  - 472
-  - 473
-simplebrowser:
-  - 598
-singlebox:
-  - 13
-sitekiosk:
-  - 131
-  - 132
-sizzy:
-  - 230
-skye:
-  - 92
-skyfire:
-  - 576
-skyleap:
-  - 44
-slbrowser:
-  - 206
-  - 207
-sleipnir:
-  - 486
-slimboat:
-  - 278
-slimerjs:
-  - 603
-slimjet:
-  - 279
-slp:
-  - 512
-smarttv:
+  - 376
+  - 520
+arora:
+  - 538
+artisreader:
+  - 11
+arvin:
+  - 152
+ask:
+  - 79
+asw:
+  - 328
+  - 329
+atlas:
+  - 258
+atom:
+  - 246
+atomicbrowser:
+  - 339
+att:
+  - 413
+authenticationservicesagent:
+  - 604
+authenticationservicescore:
+  - 604
+avant:
+  - 336
+avast:
+  - 328
+  - 329
+avg:
+  - 249
+avira:
+  - 180
+awesomium:
+  - 36
+awox:
+  - 196
+baidubrowser:
+  - 428
+baiduhd:
+  - 428
+bang:
+  - 80
+banglabrowser:
+  - 186
+basilisk:
+  - 277
+bb10:
   - 592
-smooz:
-  - 179
-snowshoe:
-  - 577
-sogoumobilebrowser:
-  - 464
-soul:
-  - 495
-spark:
-  - 418
-sparrow:
+bdbrowser:
+  - 428
+beaker:
+  - 299
+beamrise:
+  - 267
+beonex:
+  - 539
+beta:
+  - 315
+  - 316
+  - 434
+bidubrowser:
+  - 429
+biyubi:
+  - 193
+blackberry:
+  - 592
+blackhawk:
+  - 262
+blazer:
+  - 525
+bline:
+  - 540
+bloket:
+  - 119
+bluebrowser:
+  - 502
+bluefy:
+  - 74
+bmacintosh:
+  - 605
+bonecho:
+  - 388
+bonsai-browser:
+  - 148
+book:
+  - 520
+  - 521
+borealis:
+  - 217
+brave:
+  - 342
+  - 343
+  - 344
+  - 345
+briskbard:
+  - 178
+bro:
+  - 499
+browlser:
+  - 593
+browser:
+  - 4
+  - 8
+  - 25
+  - 31
+  - 34
+  - 42
+  - 45
+  - 68
+  - 69
+  - 79
+  - 91
+  - 105
+  - 114
   - 117
   - 118
-sparx:
-  - 302
-spectre-browser:
-  - 144
-sphere:
-  - 275
-splash:
-  - 263
-sppm_bizbrowser:
-  - 43
-sputnikbrowser:
-  - 272
-sraf:
-  - 201
-stargon:
-  - 209
-start:
-  - 245
-startpage:
-  - 1
-steam:
-  - 238
-streamy:
-  - 457
-sunrise:
-  - 578
-superbird:
-  - 494
-surf:
-  - 321
-  - 322
-  - 586
-surfbrowser:
-  - 123
-surfybrowser:
-  - 72
-sushibrowser:
-  - 137
-swiftfox:
-  - 357
-swiftweasel:
-  - 34
-symbos:
-  - 394
-  - 401
-sznprohlizec:
-  - 463
-tablet:
-  - 326
-  - 372
-  - 373
-tablet.:
-  - 394
-tansodl:
-  - 203
-taobrowser:
-  - 251
-tararia:
-  - 88
-tbrowser:
+  - 120
+  - 126
+  - 139
+  - 140
+  - 154
+  - 179
   - 195
-tcl:
   - 196
-tclwebkit:
-  - 128
-teleca:
-  - 390
-tempest:
-  - 26
-tenfourfox:
-  - 298
-tenta:
-  - 319
+  - 202
+  - 239
+  - 242
+  - 265
+  - 281
+  - 288
+  - 295
+  - 296
+  - 299
+  - 315
+  - 316
+  - 333
+  - 334
+  - 336
+  - 342
+  - 345
+  - 356
+  - 370
+  - 372
+  - 376
+  - 377
+  - 381
+  - 400
+  - 435
+  - 439
+  - 458
+  - 463
+  - 465
+  - 466
+  - 476
+  - 488
+  - 503
+  - 506
+  - 507
+  - 523
+  - 548
+  - 550
+  - 559
+  - 577
+  - 581
+  - 589
+  - 612
+browser.:
+  - 374
+browserng:
+  - 492
+browserpro:
+  - 194
+browsex:
+  - 541
+browzar:
+  - 214
+bunjalloo:
+  - 340
+buscari:
+  - 10
+byffox:
+  - 166
+camino:
   - 320
-teslabrowser:
-  - 116
-tizen:
-  - 512
-  - 513
-tnsbrowser:
-  - 273
-to-browser:
-  - 350
-tob:
-  - 350
-togate:
+catalyst:
+  - 86
+ccleaner:
+  - 255
+centaury:
+  - 365
+cfnetwork:
+  - 123
+  - 125
+  - 307
+  - 380
+  - 403
+  - 408
+  - 409
+  - 410
+  - 416
+  - 596
+chanjetcloud:
+  - 141
+charon:
+  - 542
+chatgpt:
+  - 258
+chedot:
+  - 161
+cheshire:
+  - 543
+chimlac:
+  - 199
+chimlac_browser:
+  - 199
+chrome:
+  - 121
+  - 122
+  - 136
+  - 140
+  - 153
+  - 162
+  - 167
+  - 173
+  - 204
+  - 212
   - 232
-torrent:
+  - 282
+  - 283
+  - 301
+  - 305
+  - 323
+  - 326
+  - 330
+  - 338
+  - 344
+  - 345
+  - 402
+  - 450
+  - 471
+  - 479
+  - 481
+  - 483
+  - 511
+  - 512
+  - 515
+  - 520
+  - 521
+chrome.+:
+  - 328
+  - 443
+chrome.+briskbard:
+  - 177
+chrome.+maxthon:
+  - 442
+chrome.+midori:
+  - 439
+chrome.+opera:
+  - 420
+chrome.+otter:
+  - 182
+chrome.+safari:
+  - 314
+chrome.+smooz:
+  - 184
+chrome.+sznprohlizec:
+  - 473
+chrome.+uc:
+  - 372
+  - 381
+chromeframe:
+  - 516
+chromeplus:
+  - 424
+chromium:
+  - 94
+  - 162
+  - 163
+  - 517
+  - 518
+classilla:
+  - 55
+client:
+  - 554
+cliqz:
+  - 222
+coast:
+  - 595
+coc_coc_browser:
+  - 460
+coccoc:
+  - 460
+coccocbrowser:
+  - 460
+colibri:
+  - 226
+columbus:
+  - 60
+com:
+  - 79
+  - 91
+  - 105
+  - 202
+  - 253
+  - 295
+  - 465
+  - 604
+cometbird:
+  - 352
+comodo:
+  - 423
+conkeror:
+  - 425
+coolnovo:
+  - 422
+cornowser:
+  - 187
+corp:
+  - 433
+cosbrowser:
+  - 271
+cpu:
+  - 602
+cravingexplorer:
+  - 169
+crazy:
+  - 559
+crios:
+  - 514
+crmo:
+  - 513
+crusta:
+  - 272
+cunaguaro:
+  - 360
+cyberfox:
+  - 367
+cybrowser:
+  - 135
+darwin:
+  - 380
+  - 403
+  - 596
+dbrowser:
+  - 143
+  - 544
+ddg:
+  - 461
+ddg-android-:
+  - 462
+ddg_:
+  - 462
+decentr:
+  - 129
+deepnet:
+  - 335
+degdegan:
+  - 159
+deledaofamily:
+  - 164
+deledaopersonal:
+  - 164
+deltabrowser:
+  - 253
+deskbrowse:
+  - 170
+dezor:
+  - 24
+diigobrowser:
+  - 72
+dillo:
+  - 545
+docomo:
+  - 104
+dolfin:
+  - 546
+dolphin:
+  - 546
+donerbrowser:
+  - 91
+dooble:
+  - 398
+dorado:
+  - 606
+dotbrowser:
+  - 168
+dragon:
+  - 423
+dt-browser:
+  - 361
+dtb:
+  - 361
+duckduckgo:
+  - 461
+earth:
+  - 553
+  - 555
+eastbrowser:
+  - 64
+ecosia:
+  - 477
+edg:
+  - 311
+  - 312
+edga:
+  - 310
+edge:
+  - 307
+  - 308
+edgios:
+  - 309
+edgw:
+  - 153
+edition:
+  - 95
+  - 418
+ekioh:
+  - 191
+element:
+  - 548
+elements:
+  - 242
+elinks:
+  - 547
+embider:
+  - 584
+eolie:
+  - 53
+epic:
+  - 331
+epiphany:
+  - 452
+escape:
+  - 391
+espial:
+  - 391
+eudoraweb:
+  - 52
+eui:
+  - 466
+explorer:
+  - 335
+  - 471
+  - 568
+ezbrowser:
+  - 549
+falkon:
+  - 259
+faux:
+  - 268
+fennec:
+  - 332
+fget:
+  - 102
+firebird:
+  - 550
+firefox:
+  - 223
+  - 368
+  - 383
+  - 384
+  - 386
+  - 387
+firefox.:
+  - 333
+firefox.+uckai:
+  - 382
+firesendbrowser:
+  - 9
+fireweb:
+  - 393
+  - 394
+flashbrowser:
   - 150
-tqbrowser:
-  - 15
-trident:
+flast:
+  - 175
+flock:
+  - 354
+floorp:
+  - 127
+flow:
+  - 189
+  - 190
+fluid:
   - 551
+flyflow:
+  - 428
+focus:
+  - 366
+freeu:
+  - 275
+fulldivebrowser:
+  - 0
+fxios:
+  - 385
+galeon:
   - 552
+gameoverlay:
+  - 244
+ghostery:
+  - 221
+ginxdroid:
+  - 179
+glassbrowser:
+  - 237
+goanna.:
+  - 350
+gobrowser:
+  - 491
+goggalaxyclient:
+  - 611
+goku-ios:
+  - 78
+google:
+  - 553
+  - 555
+googleearth:
+  - 554
+gost:
+  - 162
+gost.+chrome:
+  - 163
+granparadiso:
+  - 388
+greenbrowser:
+  - 61
+harman_browser:
+  - 147
+harmony360browser:
+  - 288
+hasbrowser:
+  - 165
+hawk:
+  - 273
+  - 274
+hbpc:
+  - 289
+  - 294
+headless:
+  - 311
+headlesschrome:
+  - 311
+  - 519
+helio:
+  - 156
+heytapbrowser:
+  - 13
+hibrowser:
+  - 134
+hmos:
+  - 295
+hola:
+  - 283
+hone:
+  - 431
+honorbrowser:
+  - 427
+hotjava:
+  - 556
+hpw:
+  - 527
+huawei:
+  - 295
+huaweibrowser:
+  - 290
+  - 292
+  - 293
+i18n:
+  - 428
+ibrowse:
+  - 487
+ibrowser:
+  - 485
+  - 486
+icab:
+  - 558
+icabmobile:
+  - 557
+icecat:
+  - 318
+icedragon:
+  - 353
+iceweasel:
+  - 347
+iemobile:
+  - 560
+iii:
+  - 16
+ilunascapelite:
+  - 231
+impervious:
+  - 87
+inet:
+  - 34
+inhouse:
+  - 444
+inspectbrowser:
+  - 116
+internet:
+  - 31
+  - 568
+internetbrowser:
+  - 400
+ios:
+  - 71
+  - 101
+  - 209
+  - 477
+  - 600
+ipad:
+  - 101
+  - 194
+  - 511
+  - 599
+  - 602
+iphone:
+  - 101
+  - 444
+  - 511
+  - 599
+  - 602
+ipod:
+  - 599
+  - 602
+iridium:
+  - 346
+iron:
+  - 450
+  - 451
+isivioo:
+  - 469
+itop:
+  - 509
+japan:
+  - 503
+jasmine:
+  - 530
+javafx:
+  - 160
+jig:
+  - 356
+jigbrowserplus:
+  - 355
+jio:
+  - 281
+juzibrowser:
+  - 83
+k-meleon:
+  - 570
+k-ninja:
+  - 62
+kapiko:
+  - 357
+kazehakase:
+  - 362
+keepsafe:
+  - 117
+kindle:
+  - 569
+kinza:
+  - 266
+kitt:
+  - 46
+kiwi:
+  - 481
+klar:
+  - 366
+kode:
+  - 209
+konqueror:
+  - 426
+kuaiso:
+  - 286
+kun:
+  - 40
+kylo:
+  - 358
+ladybird:
+  - 45
+lagatos-browser:
+  - 145
+lbbrowser:
+  - 454
+lebrowser:
+  - 479
+  - 480
+leganbrowser:
+  - 67
+lexi:
+  - 126
+libjs:
+  - 45
+libweb:
+  - 45
+liebaofast:
+  - 453
+light:
+  - 243
+lightpanda:
+  - 6
+lilo:
+  - 124
+  - 125
+links:
+  - 571
+liri:
+  - 59
+lite:
+  - 4
+  - 432
+lmw:
+  - 447
+lolifox:
+  - 171
+lorentz:
+  - 388
+lotus:
+  - 82
+lovense:
+  - 252
+ltbrowser:
+  - 144
+luakit:
+  - 572
+lulumi-browser:
+  - 229
+lunascape:
+  - 232
+  - 233
+lynx:
+  - 531
+mac:
+  - 341
+  - 342
+  - 511
+maemo:
+  - 334
+managedbrowser:
+  - 81
+mandarin:
+  - 154
+maple:
+  - 16
+maui:
+  - 612
+maxbrowser:
+  - 49
+maxthon:
+  - 443
+  - 444
+  - 445
+mb2345browser:
+  - 482
+mcent:
+  - 260
+mercury:
+  - 441
+meta:
+  - 107
+mib:
+  - 33
+midori:
+  - 440
+minefield:
+  - 388
+mini:
+  - 372
+  - 413
+  - 457
+  - 485
+mini.+version:
+  - 414
+minimo:
+  - 263
+mint:
+  - 476
+miuibrowser:
+  - 459
+mixerbox-browser:
+  - 51
+mms:
+  - 406
+mobi:
+  - 412
+mobi.+version:
+  - 405
+mobicip:
+  - 319
+mobile.:
+  - 601
+mobile.+opr:
+  - 405
+mobileiron:
+  - 449
+mobilelenovobrowser:
+  - 479
+mobilesafari:
+  - 599
+mogok:
+  - 70
+monumentbrowser:
+  - 501
+moon:
+  - 95
+motorola:
+  - 308
+motorolawebkit.:
+  - 33
+mqbhd:
+  - 458
+mrchrome:
+  - 338
+msie:
+  - 561
+  - 566
+msie.:
+  - 562
+  - 563
+  - 564
+mspie:
+  - 568
+mullvadbrowser:
+  - 3
+mxbrowser:
+  - 443
+  - 444
+mxios:
+  - 444
+mxnitro:
+  - 287
+myie2:
+  - 445
+mypal:
+  - 364
+mysudo:
+  - 8
+mzbrowser:
+  - 270
+naenarabrowser:
+  - 41
+namoroka:
+  - 388
+navegador:
+  - 114
+navigateur:
+  - 206
+navigator:
+  - 393
+  - 395
+ncsa_mosaic:
+  - 532
+ndex:
+  - 435
+netfont-:
+  - 577
+netfront:
+  - 577
+  - 578
+netfrontlifebrowser:
+  - 576
+netpositive:
+  - 580
+netscape6:
+  - 395
+netsurf:
+  - 607
+network:
+  - 600
+  - 604
+networking:
+  - 604
+networkingextension:
+  - 600
+  - 604
+next:
+  - 418
+next.+version:
+  - 417
+nfsbrowser:
+  - 216
+nightly:
+  - 342
+  - 345
+ninesky:
+  - 28
+ninetails:
+  - 84
+nintendo:
+  - 579
+nintendobrowser:
+  - 575
+nokia:
+  - 496
+nokia-communicator-www-browser:
+  - 492
+nokiabrowser:
+  - 492
+nook:
+  - 42
+normalized:
+  - 101
+norton:
+  - 111
+  - 112
+novarra-vision:
+  - 75
+noxbrowser:
+  - 276
+ntentbrowser:
+  - 498
+nuanti:
+  - 107
+nuviu:
+  - 103
+obigo:
+  - 400
+  - 401
+oceanhero:
+  - 211
+oculusbrowser:
+  - 280
+odd:
+  - 113
+odin:
+  - 200
+odyssey:
+  - 581
+offbyone:
+  - 582
+ohhaibrowser:
+  - 235
+ojr:
+  - 25
+ojxvms:
+  - 512
+omi:
+  - 407
+omniweb:
+  - 573
+onbrowserlite:
+  - 73
+onebrowser:
+  - 490
+openfin:
+  - 504
+openwave:
+  - 489
+opera:
+  - 387
+  - 403
+  - 405
+  - 408
+  - 409
+  - 410
+  - 412
+  - 413
+  - 414
+  - 416
+  - 418
+  - 419
+  - 596
+opera.+edition:
+  - 417
+operagx:
+  - 404
+opios:
+  - 415
+oppobrowser:
+  - 337
+opr:
+  - 418
+  - 419
+opt:
+  - 411
+orca:
+  - 188
+ordissimo:
+  - 254
+oreganmediabrowser:
+  - 583
+oregano:
+  - 583
+origin:
+  - 359
+origyn:
+  - 265
+otter:
+  - 183
+owb:
+  - 581
+pages:
+  - 281
+palemoon:
+  - 350
+  - 351
+palmscape:
+  - 529
+perfect:
+  - 194
+perk:
+  - 29
+phantom:
+  - 195
+phoenix:
+  - 574
+phx:
+  - 219
+pibrowser:
+  - 172
+picobrowser:
+  - 109
+playbook:
+  - 592
+playfreebrowser:
+  - 198
+playstation:
+  - 579
+plus:
+  - 554
+pocket:
+  - 568
+pocketbook:
+  - 522
+polaris:
+  - 584
+polarity:
+  - 396
+polybrowser:
+  - 176
+polypane:
+  - 234
+portable:
+  - 443
+pre:
+  - 526
+presearch:
+  - 30
+prism:
+  - 35
+privacybrowser:
+  - 22
+privacywall:
+  - 220
+private:
+  - 140
+pro:
   - 553
   - 554
-truelocationbrowser:
-  - 67
-tssomas:
-  - 454
-tungstenbrowser:
-  - 222
-turbobrowser:
-  - 267
-turkcell-:
-  - 217
-  - 218
-tusk:
-  - 19
-tweakstyle:
-  - 427
-ubrowser:
+proxyfox:
+  - 21
+psi-secure-browser:
+  - 146
+puffin:
+  - 446
+  - 447
+  - 448
+qazweb:
+  - 158
+qihoobrowserhd:
+  - 313
+qihu:
+  - 313
+qiyu:
+  - 65
+qqbrowser:
+  - 457
+qqbrowserlite:
   - 456
-ucbrowserhd:
-  - 358
-ucmini:
-  - 359
-  - 360
-ucpc:
-  - 364
-ucturbo:
-  - 362
-  - 363
-ucweb:
-  - 367
-uphonewebbrowser:
-  - 28
-uzbl:
-  - 597
-valve:
-  - 238
-vast:
-  - 113
-veera:
-  - 23
-venusbrowser:
-  - 175
-vertexsurf:
-  - 315
-vibemate:
-  - 86
-vision-browser:
-  - 71
-viv:
-  - 425
-vivaios:
-  - 426
-vivobrowser:
-  - 291
-vms_mosaic:
-  - 522
-vonkeror:
-  - 53
-vr.+firefox:
-  - 242
-w3m:
-  - 50
-wap:
-  - 601
-wap-browser:
-  - 595
-waterfox:
-  - 314
-web:
-  - 200
-  - 259
-  - 345
-  - 460
-  - 516
-  - 570
-webdiscover:
-  - 62
-webexplorer:
-  - 461
-webianshell:
-  - 52
-webissimo3:
-  - 248
-webkit:
-  - 593
-webpositive:
-  - 338
-webpro:
-  - 517
-weltweitimnetzbrowser:
-  - 40
-wetab-browser:
-  - 579
-wexond:
-  - 81
-whale:
-  - 388
-whalebrowser:
-  - 197
-wib:
-  - 258
-wicked:
-  - 481
-wild:
-  - 91
-wkbrowser:
-  - 35
-wolvic:
-  - 241
-wyzo:
-  - 54
-x86_64:
-  - 369
-  - 585
-xblwp7:
-  - 550
-xchaos_arachne:
-  - 39
-xiino:
-  - 580
-xstand:
-  - 186
-xvast:
-  - 221
-xxxandroidapp:
-  - 16
-yaanibrowser:
-  - 217
-  - 218
-yaapp_ios:
-  - 419
-yabrowser:
-  - 419
-  - 420
+qtweb:
+  - 31
+qtwebengine:
+  - 508
+quark:
+  - 500
+quarkpc:
+  - 14
+quiche:
+  - 7
+quick:
+  - 95
+quickbrowser:
+  - 274
+qupzilla:
+  - 397
+qutebrowser:
+  - 173
+  - 174
+qwant:
+  - 303
+qwantios:
+  - 300
+qwantmobile:
+  - 301
+  - 302
+rakutenbrowser:
+  - 88
+rakutenwebsearch:
+  - 89
+raspbian:
+  - 94
+rcatorexplorer:
+  - 18
+realmebrowser:
+  - 298
+rekonq:
   - 421
-  - 422
-  - 423
-yagi:
-  - 110
-ybrowser:
-  - 224
-yixia:
-  - 87
-yolobrowser:
+reqwirelessweb:
+  - 138
+roccat:
+  - 37
+rocket:
+  - 470
+rockmelt:
+  - 392
+rokubrowser:
+  - 108
+rowser:
+  - 464
+s40ovibrowser:
+  - 495
+safe:
+  - 429
+safebrowser:
+  - 510
+safer:
+  - 328
+  - 329
+sailfishbrowser:
+  - 317
+salamweb:
+  - 261
+samanthadoubao:
+  - 12
+samsung:
+  - 463
+sberbrowser:
+  - 93
+scout:
+  - 180
+search:
+  - 95
+  - 435
+seb:
+  - 225
+secure:
+  - 151
+securebrowser:
+  - 26
+  - 328
+  - 329
+seewobrowser:
+  - 208
+semc-browser:
+  - 585
+series60:
+  - 493
+  - 494
+servo.:
+  - 383
+  - 386
+sfb:
+  - 464
+sfive:
+  - 204
+sfive_ios:
+  - 205
+shiira:
+  - 586
+shiretoko:
+  - 388
+silk:
+  - 483
+  - 484
+simplebrowser:
+  - 609
+singlebox:
+  - 17
+sitekiosk:
+  - 136
+  - 137
+sizzy:
+  - 236
+skye:
+  - 96
+skyfire:
+  - 587
+skyleap:
+  - 48
+slbrowser:
   - 212
+  - 213
+sleipnir:
+  - 497
+slimboat:
+  - 284
+slimerjs:
+  - 614
+slimjet:
+  - 285
+slp:
+  - 523
+smarttv:
+  - 603
+smooz:
+  - 185
+snowshoe:
+  - 588
+sogoumobilebrowser:
+  - 475
+soul:
+  - 506
+spark:
+  - 429
+sparrow:
+  - 122
+  - 123
+sparx:
+  - 308
+spectre-browser:
+  - 149
+sphere:
+  - 281
+splash:
+  - 269
+sppm_bizbrowser:
+  - 47
+sputnikbrowser:
+  - 278
+sraf:
+  - 207
+stadium:
+  - 2
+stargon:
+  - 215
+start:
+  - 251
+startpage:
+  - 5
+steam:
+  - 244
+streamy:
+  - 468
+sunrise:
+  - 589
+superbird:
+  - 505
+surf:
+  - 328
+  - 329
+  - 597
+surfbrowser:
+  - 128
+surfybrowser:
+  - 76
+sushibrowser:
+  - 142
+swiftfox:
+  - 368
+swiftweasel:
+  - 38
+symbos:
+  - 405
+  - 412
+sznprohlizec:
+  - 474
+tablet:
+  - 333
+  - 383
+  - 384
+tablet.:
+  - 405
+tansodl:
+  - 209
+taobrowser:
+  - 257
+tararia:
+  - 92
+tbrowser:
+  - 201
+tcl:
+  - 202
+tclwebkit:
+  - 133
+teak:
+  - 1
+teleca:
+  - 401
+tempest:
+  - 30
+tenfourfox:
+  - 304
+tenta:
+  - 326
+  - 327
+teslabrowser:
+  - 121
+tizen:
+  - 523
+  - 524
+tnsbrowser:
+  - 279
+to-browser:
+  - 361
+tob:
+  - 361
+togate:
+  - 238
+torrent:
+  - 155
+tqbrowser:
+  - 19
+trident:
+  - 562
+  - 563
+  - 564
+  - 565
+truelocationbrowser:
+  - 71
+tssomas:
+  - 465
+tungstenbrowser:
+  - 228
+turbobrowser:
+  - 273
+turkcell-:
+  - 223
+  - 224
+tusk:
+  - 23
+tweakstyle:
+  - 438
+ubrowser:
+  - 467
+ucbrowserhd:
+  - 369
+ucmini:
+  - 370
+  - 371
+ucpc:
+  - 375
+ucturbo:
+  - 373
+  - 374
+ucweb:
+  - 378
+uphonewebbrowser:
+  - 32
+uzbl:
+  - 608
+valve:
+  - 244
+vast:
+  - 118
+veera:
+  - 27
+venusbrowser:
+  - 181
+vertexsurf:
+  - 322
+vibemate:
+  - 90
+vision-browser:
+  - 75
+viv:
+  - 436
+vivaios:
+  - 437
+vivobrowser:
+  - 297
+vms_mosaic:
+  - 533
+vonkeror:
+  - 57
+vr.+firefox:
+  - 248
+w3m:
+  - 54
+wap:
+  - 612
+wap-browser:
+  - 606
+waterfox:
+  - 321
+web:
+  - 206
+  - 265
+  - 356
+  - 471
+  - 527
+  - 581
+webdiscover:
+  - 66
+webexplorer:
+  - 472
+webianshell:
+  - 56
+webissimo3:
+  - 254
+webkit:
+  - 604
+webpositive:
+  - 348
+  - 349
+webpro:
+  - 528
+weltweitimnetzbrowser:
+  - 44
+wetab-browser:
+  - 590
+wexond:
+  - 85
+whale:
+  - 399
+whalebrowser:
+  - 203
+wib:
+  - 264
+wicked:
+  - 492
+wild:
+  - 95
+win:
+  - 462
+wkbrowser:
+  - 39
+wolvic:
+  - 247
+workconnect:
+  - 592
+wyzo:
+  - 58
+x.+brave:
+  - 341
+x86_64:
+  - 380
+  - 596
+xblwp7:
+  - 561
+xchaos_arachne:
+  - 43
+xiino:
+  - 591
+xstand:
+  - 192
+xvast:
+  - 227
+xxxandroidapp:
+  - 20
+yaanibrowser:
+  - 223
+  - 224
+yaapp_ios:
+  - 430
+yabrowser:
+  - 430
+  - 431
+  - 432
+  - 433
+  - 434
+yagi:
+  - 115
+ybrowser:
+  - 230
+yixia:
+  - 91
+yolobrowser:
+  - 218
 youbrowser:
-  - 46
+  - 50
 youcare-android-app:
-  - 125
+  - 130
 youcare-ios-app:
-  - 126
+  - 131
 zetakey:
-  - 191
+  - 197
 zte:
-  - 290
+  - 296
 zvu:
-  - 599
+  - 610

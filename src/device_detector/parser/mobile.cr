@@ -1,10 +1,11 @@
 module DeviceDetector::Parser
   struct Mobile
+    extend Preparation
     include Helper
 
-    getter kind = "mobile"
-    @@mobiles = Hash(String, SingleModelMobile | MultiModelMobile).from_yaml(Storage.get("mobiles.yml"))
-    @@mobile_index = Hash(String, Array(Int32)).from_yaml(Storage.get("index/mobiles.yml"))
+    Parser.section :mobile
+    @@mobiles = Hash(String, SingleModelMobile | MultiModelMobile).from_yaml(Storage.get(SOURCE.path))
+    @@mobile_index = Hash(String, Array(Int32)).from_yaml(Storage.get(SOURCE.index_path))
     @@mobile_entries : Array(Tuple(String, SingleModelMobile | MultiModelMobile)) = @@mobiles.to_a
     @@huawei_token_prefixes : Hash(String, Array(String)) = begin
       prefixes = Hash(String, Array(String)).new { |hash, key| hash[key] = [] of String }
@@ -65,41 +66,34 @@ module DeviceDetector::Parser
     @@honor_model_prefixes : Hash(String, Array(ModelCandidate)) = model_prefixes(@@honor_rule)
     @@huawei_model_prefixes : Hash(String, Array(ModelCandidate)) = model_prefixes(@@huawei_rule)
 
+    # Returns a snapshot of the embedded rules for inspection.
     def mobiles : Hash(String, SingleModelMobile | MultiModelMobile)
-      @@mobiles
+      @@mobiles.transform_values { |rule| CatalogMatching.copy_device_rule(rule, MultiModelMobile) }
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def mobile_index : Hash(String, Array(Int32))
-      @@mobile_index
+      @@mobile_index.clone
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def mobile_entries : Array(Tuple(String, SingleModelMobile | MultiModelMobile))
-      @@mobile_entries
+      @@mobile_entries.map { |vendor, rule| {vendor, CatalogMatching.copy_device_rule(rule, MultiModelMobile)} }
     end
 
     # Returns every mobile vendor and model regular-expression source.
     def self.regex_patterns : Array(String)
       patterns = [] of String
-      @@mobiles.each_value do |device|
-        patterns << device.regex
-        if device.is_a?(MultiModelMobile)
-          device.models.each { |model| patterns << model.regex }
-        end
-      end
+      @@mobiles.each_value { |rule| CatalogMatching.append_device_patterns(patterns, rule, MultiModelMobile) }
       patterns
     end
 
     # Returns the Huawei and Honor regular-expression sources used by `.huawei?`.
     def self.huawei_regex_patterns : Array(String)
       patterns = [] of String
-      append_rule_patterns(patterns, @@honor_rule)
-      append_rule_patterns(patterns, @@huawei_rule)
+      CatalogMatching.append_device_patterns(patterns, @@honor_rule, MultiModelMobile)
+      CatalogMatching.append_device_patterns(patterns, @@huawei_rule, MultiModelMobile)
       patterns
-    end
-
-    # Compiles every mobile vendor and model rule for parallel parsing.
-    def self.prepare : Nil
-      Helper.prepare_regexes(regex_patterns)
     end
 
     # Compiles the Huawei and Honor parent/model rules used by `.huawei?`.
@@ -135,13 +129,6 @@ module DeviceDetector::Parser
       return false unless prefixes = @@huawei_token_prefixes[token[0, 3]]?
 
       prefixes.any? { |prefix| token.starts_with?(prefix) || prefix.starts_with?(token) }
-    end
-
-    private def self.append_rule_patterns(patterns : Array(String), rule : MobileRule) : Nil
-      patterns << rule.regex
-      if rule.is_a?(MultiModelMobile)
-        rule.models.each { |model| patterns << model.regex }
-      end
     end
 
     private def self.model_prefixes(rule : MobileRule) : Hash(String, Array(ModelCandidate))
@@ -207,52 +194,22 @@ module DeviceDetector::Parser
         model = match[1]?.try(&.gsub('_', ' '))
       end
 
-      return nil unless model
+      return unless model
 
       ANDROID_MODEL_SHORTCUTS[model.strip]?
     end
 
-    def detect_mobile(vendor, device, detected_device)
-      # --> If device has many models
-      if device.is_a?(MultiModelMobile)
-        if regex(device.regex) =~ @user_agent
-          device.models.each do |model|
-            if regex(model.regex) =~ @user_agent
-              # Fill known keys
-              detected_device.merge!({"vendor" => vendor})
-              detected_device.merge!({"type" => device.type.to_s})
-              # If model name contains capture groups
-              if capture_groups?(model.model)
-                model_name = fill_groups(model.model, model.regex, @user_agent)
-                detected_device.merge!({"model" => model_name})
-              else
-                detected_device.merge!({"model" => model.model})
-              end
-              break
-            end
-          end
-        end
-      end
+    def detect_mobile(vendor : String, device : MobileRule, detected_device : Hash(String, String)) : Hash(String, String)?
+      return unless model = CatalogMatching.device_model(device, MultiModelMobile, @user_agent)
 
-      # --> If device has one model
-      if device.is_a?(SingleModelMobile)
-        if regex(device.regex) =~ @user_agent
-          # Fill known keys
-          detected_device.merge!({"vendor" => vendor})
-          detected_device.merge!({"type" => device.type.to_s})
-          # If model name contains capture groups
-          if capture_groups?(device.model)
-            model = fill_groups(device.model, device.regex, @user_agent)
-            detected_device.merge!({"model" => model})
-          else
-            detected_device.merge!({"model" => device.model})
-          end
-        end
-      end
+      detected_device["vendor"] = vendor
+      detected_device["type"] = device.type.to_s
+      detected_device["model"] = expand_captures(model.model, model.regex, @user_agent)
+      detected_device if device.is_a?(SingleModelMobile)
     end
 
     def call
-      detected_device = {"device" => "", "vendor" => "", "type" => ""}
+      detected_device = empty_result
       return detected_device unless MOBILE_HINTS =~ @user_agent
 
       if match = @user_agent.match(APPLE_DEVICE_REGEX)
@@ -270,31 +227,11 @@ module DeviceDetector::Parser
         return detected_device
       end
 
-      token_candidates(mobile_index, @user_agent).each do |rule_index|
-        next unless mobile = mobile_entries[rule_index]?
-
-        candidate_device = {"device" => "", "vendor" => "", "type" => ""}
-        detect_mobile(mobile[0], mobile[1], candidate_device)
-        next if candidate_device["vendor"].blank?
-
-        mobile_entries.each_with_index do |earlier_mobile, earlier_index|
-          break if earlier_index >= rule_index
-          detect_mobile(earlier_mobile[0], earlier_mobile[1], detected_device)
-          return detected_device unless detected_device["vendor"].blank?
-        end
-
-        return candidate_device
+      CatalogMatching.indexed(@@mobile_entries, @@mobile_index, @user_agent, detected_device) do |entry, result|
+        vendor, device = entry
+        detect_mobile(vendor, device, result)
+        !result["vendor"].blank?
       end
-
-      mobile_entries.each do |mobile|
-        # Shortcuts
-        vendor = mobile[0]
-        device = mobile[1]
-
-        detect_mobile(vendor, device, detected_device)
-        break unless detected_device["vendor"].blank?
-      end
-      detected_device
     end
   end
 end

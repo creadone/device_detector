@@ -351,10 +351,12 @@ crystal run --release bench/raw_response.cr
 
 ```shell
 shards install
+mkdir -p bin
+crystal build -o bin/ameba lib/ameba/bin/ameba.cr
 shards build device-detector
 crystal spec
 bin/ameba
-crystal tool format --check src spec script bench
+crystal tool format --check src spec script bench/raw_response.cr
 ```
 
 ### Обновление правил определения
@@ -363,11 +365,12 @@ crystal tool format --check src spec script bench
 
 ```shell
 crystal run script/update_regexes.cr
+crystal run script/update_regexes.cr -- --check
 crystal spec
 bin/ameba
 ```
 
-Скрипт зеркалирует исходные файлы `regexes/**/*.yml` и пересоздает индексы токенов в `src/device_detector/regexes/index`. Изменения регулярных выражений и сгенерированных индексов нужно проверять и коммитить вместе.
+Скрипт собирает файлы `regexes/**/*.yml` и их индексы во временном каталоге, затем заменяет локальный снимок. Флаг `--check` сверяет индексы с локальными каталогами без доступа к сети. Изменения регулярных выражений и индексов нужно проверять и коммитить вместе.
 
 ## Участие в разработке и поддержка
 

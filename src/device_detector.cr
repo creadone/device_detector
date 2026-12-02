@@ -1,4 +1,5 @@
-require "./device_detector/*"
+require "./device_detector/detector"
+require "./device_detector/version"
 
 module DeviceDetector
   # Precompiles the regular expressions used by *parsers* and publishes them
@@ -7,8 +8,5 @@ module DeviceDetector
     patterns = [] of String
     parsers.each { |parser| patterns.concat(parser.regex_patterns) }
     Helper.prepare_regexes(patterns)
-  end
-
-  def new
   end
 end

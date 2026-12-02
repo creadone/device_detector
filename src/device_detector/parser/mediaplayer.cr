@@ -1,9 +1,10 @@
 module DeviceDetector::Parser
   struct Mediaplayer
+    extend Preparation
     include Helper
 
-    getter kind = "mediaplayer"
-    @@mediaplayers = Array(Mediaplayer).from_yaml(Storage.get("mediaplayers.yml"))
+    Parser.section :mediaplayer
+    @@mediaplayers = Array(Mediaplayer).from_yaml(Storage.get(SOURCE.path))
     @@overall_pattern : String = @@mediaplayers.map(&.regex).join("|")
 
     def initialize(user_agent : String)
@@ -18,8 +19,9 @@ module DeviceDetector::Parser
       property version : String?
     end
 
+    # Returns a snapshot of the embedded rules for inspection.
     def mediaplayers : Array(Mediaplayer)
-      @@mediaplayers
+      @@mediaplayers.dup
     end
 
     def overall_regex : Regex
@@ -32,28 +34,11 @@ module DeviceDetector::Parser
       patterns << @@overall_pattern
     end
 
-    # Compiles all media-player rules into the shared immutable registry.
-    def self.prepare : Nil
-      Helper.prepare_regexes(regex_patterns)
-    end
+    def call : Hash(String, String)
+      result = empty_result
+      return result unless overall_regex =~ @user_agent
 
-    def call
-      detected_player = {"name" => "", "version" => ""}
-      return detected_player unless overall_regex =~ @user_agent
-
-      mediaplayers.each do |player|
-        if regex(player.regex) =~ @user_agent
-          detected_player.merge!({"name" => player.name})
-          if capture_groups?(player.version.to_s)
-            version = fill_groups(player.version.to_s, player.regex, @user_agent)
-            detected_player.merge!({"version" => version})
-          else
-            detected_player.merge!({"version" => player.version.to_s})
-          end
-          break
-        end
-      end
-      detected_player
+      CatalogMatching.versioned_client(@@mediaplayers, @user_agent, result)
     end
   end
 end

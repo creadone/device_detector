@@ -1,10 +1,13 @@
+require "./result_schema"
+
 module DeviceDetector
   class Response
     class NotImplementedException < Exception; end
 
     NotEmplementedException = NotImplementedException
 
-    alias InputStructure = Array(Hash(String, Hash(String, String)))
+    alias SectionResult = ResultSchema::Section
+    alias InputStructure = Array(SectionResult)
 
     def initialize(@results : InputStructure)
     end
@@ -14,71 +17,56 @@ module DeviceDetector
     end
 
     macro method_missing(m)
-      method_name = {{m.name.stringify}}
+      method_name = {{ m.name.stringify }}
       raise NotImplementedException.new("Method #{method_name} not implemented yet.")
     end
 
-    ENTITIES = {
-      bot:                   ["name"],
-      browser:               ["name", "version"],
-      browser_engine:        ["name"],
-      camera:                ["device", "vendor"],
-      car_browser:           ["model", "vendor"],
-      console:               ["model", "vendor"],
-      feed_reader:           ["name", "version"],
-      library:               ["name", "version"],
-      mediaplayer:           ["name", "version"],
-      mobile_app:            ["name", "version"],
-      mobile:                ["vendor", "type", "model"],
-      os:                    ["name", "version"],
-      pim:                   ["name", "version"],
-      portable_media_player: ["model", "vendor"],
-      tv:                    ["model", "vendor"],
-      vendorfragment:        ["vendor"],
-    }
+    {% begin %}
+      ENTITIES = {{ ResultSchema::SECTIONS }}
+    {% end %}
 
-    {% for entity_name, keys in ENTITIES %}
+    private def section_fields?(name : String) : ResultSchema::Fields?
+      @results.each do |result|
+        if fields = result[name]?
+          return fields
+        end
+      end
+      nil
+    end
+
+    {% for entity_name, keys in ResultSchema::SECTIONS %}
       {% class_name = entity_name.stringify.camelcase %}
 
-      class {{class_name.id}}
-        def initialize(@section : Hash(String, String))
+      class {{ class_name.id }}
+        def initialize(@section : ResultSchema::Fields)
         end
 
         {% for key, index in keys %}
-          def {{key.id}}? : Bool
-            @section.has_key?({{key}}) && !@section[{{key}}].try &.blank?
+          def {{ key.id }}? : Bool
+            @section.has_key?({{ key }}) && !@section[{{ key }}].try &.blank?
           end
 
-          def {{key.id}} : String?
-            @section[{{key}}]?
+          def {{ key.id }} : String?
+            @section[{{ key }}]?
           end
         {% end %}
       end
 
-      def {{entity_name.id}}? : Bool
-        @results.each do |result|
-          if result.has_key?({{entity_name.stringify}})
-            return !result.dig?({{entity_name.stringify}}, {{keys.first}}).try &.blank?
-          end
-        end
+      def {{ entity_name.id }}? : Bool
+        return false unless fields = section_fields?({{ entity_name.stringify }})
 
-        false
+        !fields[{{ keys.first }}]?.try(&.blank?)
       end
 
-      def {{entity_name.id}} : {{class_name.id}}
-        @results.each do |result|
-          if result.has_key?({{entity_name.stringify}})
-            return {{class_name.id}}.new(result[{{entity_name.stringify}}])
-          end
-        end
-
-        {{class_name.id}}.new({} of String => String)
+      def {{ entity_name.id }} : {{ class_name.id }}
+        fields = section_fields?({{ entity_name.stringify }}) || ResultSchema::Fields.new
+        {{ class_name.id }}.new(fields)
       end
 
       # Old API support
       {% for key, index in keys %}
-        def {{entity_name.id}}_{{key.id}}
-          {{entity_name.id}}.{{key.id}}
+        def {{ entity_name.id }}_{{ key.id }}
+          {{ entity_name.id }}.{{ key.id }}
         end
       {% end %}
     {% end %}
