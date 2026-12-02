@@ -20,6 +20,10 @@ jobs:
           crystal: "1.21"
       - run: shards install
       - run: crystal tool format --check src spec script bench/raw_response.cr
+      - name: Build Ameba
+        run: |
+          mkdir -p bin
+          crystal build -o bin/ameba lib/ameba/bin/ameba.cr
       - run: bin/ameba
       - run: crystal spec
       - run: crystal run script/update_regexes.cr -- --check

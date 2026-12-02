@@ -36,12 +36,12 @@ module DeviceDetector
     macro declare_section(section)
       {% fields = SECTIONS[section] %}
       {% raise "Unknown result section #{section}" unless fields %}
-      getter kind = {{section.id.stringify}}
+      getter kind = {{ section.id.stringify }}
 
       private def empty_result : ::DeviceDetector::ResultSchema::Fields
         {
           {% for field in RAW_PLACEHOLDERS[section] || fields %}
-            {{field}} => "",
+            {{ field }} => "",
           {% end %}
         }
       end

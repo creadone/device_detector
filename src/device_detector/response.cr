@@ -17,7 +17,7 @@ module DeviceDetector
     end
 
     macro method_missing(m)
-      method_name = {{m.name.stringify}}
+      method_name = {{ m.name.stringify }}
       raise NotImplementedException.new("Method #{method_name} not implemented yet.")
     end
 
@@ -37,36 +37,36 @@ module DeviceDetector
     {% for entity_name, keys in ResultSchema::SECTIONS %}
       {% class_name = entity_name.stringify.camelcase %}
 
-      class {{class_name.id}}
+      class {{ class_name.id }}
         def initialize(@section : ResultSchema::Fields)
         end
 
         {% for key, index in keys %}
-          def {{key.id}}? : Bool
-            @section.has_key?({{key}}) && !@section[{{key}}].try &.blank?
+          def {{ key.id }}? : Bool
+            @section.has_key?({{ key }}) && !@section[{{ key }}].try &.blank?
           end
 
-          def {{key.id}} : String?
-            @section[{{key}}]?
+          def {{ key.id }} : String?
+            @section[{{ key }}]?
           end
         {% end %}
       end
 
-      def {{entity_name.id}}? : Bool
-        return false unless fields = section_fields?({{entity_name.stringify}})
+      def {{ entity_name.id }}? : Bool
+        return false unless fields = section_fields?({{ entity_name.stringify }})
 
-        !fields[{{keys.first}}]?.try(&.blank?)
+        !fields[{{ keys.first }}]?.try(&.blank?)
       end
 
-      def {{entity_name.id}} : {{class_name.id}}
-        fields = section_fields?({{entity_name.stringify}}) || ResultSchema::Fields.new
-        {{class_name.id}}.new(fields)
+      def {{ entity_name.id }} : {{ class_name.id }}
+        fields = section_fields?({{ entity_name.stringify }}) || ResultSchema::Fields.new
+        {{ class_name.id }}.new(fields)
       end
 
       # Old API support
       {% for key, index in keys %}
-        def {{entity_name.id}}_{{key.id}}
-          {{entity_name.id}}.{{key.id}}
+        def {{ entity_name.id }}_{{ key.id }}
+          {{ entity_name.id }}.{{ key.id }}
         end
       {% end %}
     {% end %}

@@ -15,7 +15,7 @@ module DeviceDetector
 
     private module Fallback
       # This macro generates a thread-local accessor.
-      thread_local(entries : Hash(Tuple(String, Regex::Options), Regex)) { Entries.new } # ameba:disable Lint/UselessAssign
+      thread_local(entries : Hash(Tuple(String, Regex::Options), Regex)) { Entries.new }
     end
 
     def self.prepare(patterns : Enumerable(String), options : Regex::Options = DEFAULT_OPTIONS) : Nil

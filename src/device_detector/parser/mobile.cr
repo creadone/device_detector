@@ -194,7 +194,7 @@ module DeviceDetector::Parser
         model = match[1]?.try(&.gsub('_', ' '))
       end
 
-      return nil unless model
+      return unless model
 
       ANDROID_MODEL_SHORTCUTS[model.strip]?
     end

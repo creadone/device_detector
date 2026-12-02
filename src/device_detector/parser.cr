@@ -9,8 +9,8 @@ module DeviceDetector::Parser
   # Binds a parser to its result contract and the corresponding embedded source.
   # :nodoc:
   macro section(name)
-    ::DeviceDetector::ResultSchema.declare_section({{name}})
-    private SOURCE = ::DeviceDetector::RuleCatalog::SOURCES[{{name}}]
+    ::DeviceDetector::ResultSchema.declare_section({{ name }})
+    private SOURCE = ::DeviceDetector::RuleCatalog::SOURCES[{{ name }}]
   end
 
   # Derives individual parser preparation from its complete pattern list.

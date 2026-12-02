@@ -47,34 +47,34 @@ module DeviceDetector::Parser
     end
 
     def edge_spartan_browser
-      return nil unless match = @user_agent.match(EDGE_SPARTAN_REGEX)
+      return unless match = @user_agent.match(EDGE_SPARTAN_REGEX)
 
       browser_result("Microsoft Edge", match[1]? || "")
     end
 
     def yandex_browser
-      return nil unless match = @user_agent.match(YANDEX_REGEX)
+      return unless match = @user_agent.match(YANDEX_REGEX)
 
       browser_result("Yandex Browser", match[1]? || "")
     end
 
     def firefox_browser
-      return nil unless match = @user_agent.match(FIREFOX_REGEX)
+      return unless match = @user_agent.match(FIREFOX_REGEX)
 
       name = @user_agent.match(/(?:Mobile|Tablet)/i) ? "Firefox Mobile" : "Firefox"
       browser_result(name, match[1]? || "")
     end
 
     def chrome_browser
-      return nil if CHROME_FORK_HINTS =~ @user_agent
-      return nil unless match = @user_agent.match(CHROME_REGEX)
+      return if CHROME_FORK_HINTS =~ @user_agent
+      return unless match = @user_agent.match(CHROME_REGEX)
 
       name = @user_agent.match(/Mobile/i) ? "Chrome Mobile" : "Chrome"
       browser_result(name, match[1]? || "")
     end
 
     def safari_browser
-      return nil unless match = @user_agent.match(SAFARI_REGEX)
+      return unless match = @user_agent.match(SAFARI_REGEX)
 
       name = @user_agent.match(/(?:iPod|iPad|iPhone|Mobile)/i) ? "Mobile Safari" : "Safari"
       browser_result(name, match[1]? || "")

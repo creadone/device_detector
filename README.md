@@ -351,6 +351,8 @@ Install dependencies and run the complete local check:
 
 ```shell
 shards install
+mkdir -p bin
+crystal build -o bin/ameba lib/ameba/bin/ameba.cr
 shards build device-detector
 crystal spec
 bin/ameba

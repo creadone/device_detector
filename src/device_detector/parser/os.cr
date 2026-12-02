@@ -59,33 +59,33 @@ module DeviceDetector::Parser
     end
 
     def windows_nt_os
-      return nil unless match = @user_agent.match(WINDOWS_NT_REGEX)
+      return unless match = @user_agent.match(WINDOWS_NT_REGEX)
 
       os_result("Windows", WINDOWS_NT_VERSIONS[match[1]]? || "NT")
     end
 
     def android_os
-      return nil if ANDROID_TV_HINTS =~ @user_agent
-      return nil unless match = @user_agent.match(ANDROID_REGEX)
+      return if ANDROID_TV_HINTS =~ @user_agent
+      return unless match = @user_agent.match(ANDROID_REGEX)
 
       os_result("Android", match[1]? || "")
     end
 
     def ios_os
-      return nil unless match = @user_agent.match(IOS_REGEX)
+      return unless match = @user_agent.match(IOS_REGEX)
 
       os_result("iOS", (match[1]? || "").tr("_", "."))
     end
 
     def macos_os
-      return nil unless match = @user_agent.match(MACOS_REGEX)
+      return unless match = @user_agent.match(MACOS_REGEX)
 
       os_result("Mac", match[1]? || "")
     end
 
     def generic_linux_os
-      return nil unless GENERIC_LINUX_REGEX =~ @user_agent
-      return nil if LINUX_DISTRO_HINTS =~ @user_agent
+      return unless GENERIC_LINUX_REGEX =~ @user_agent
+      return if LINUX_DISTRO_HINTS =~ @user_agent
 
       os_result("GNU/Linux")
     end
